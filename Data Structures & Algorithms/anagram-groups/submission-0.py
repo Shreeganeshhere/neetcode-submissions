@@ -1,19 +1,11 @@
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        
-        freq = {}
-        anagrams = []
-
-        for s in strs:
-            count = [0] * 26
-            for ch in s:
-                count[ord(ch) - ord('a')] += 1
-            
-            count = tuple(count)
-            if count in freq:
-                freq[count].append(s)
+        hashmap = {}
+        for word in strs:
+            sorted_word = ''.join(sorted(word))
+            if sorted_word in hashmap:
+                hashmap[sorted_word].append(word)
             else:
-                freq[count] = [s]
-
-        return [val for val in freq.values()]
-            
+                hashmap[sorted_word] = [word]
+        
+        return list(hashmap.values())
